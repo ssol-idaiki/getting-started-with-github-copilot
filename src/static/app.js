@@ -37,21 +37,23 @@ document.addEventListener("DOMContentLoaded", () => {
         const participantsList =
           details.participants.length > 0
             ? details.participants
-                .map(
-                  (student) => `
-                    <li class="participant-item">
-                      <span class="participant-email">${student}</span>
-                      <button
-                        type="button"
-                        class="remove-participant-btn"
-                        data-activity="${name}"
-                        data-email="${student}"
-                        aria-label="Remove ${student} from ${name}"
-                        title="Remove participant"
-                      >x</button>
-                    </li>
-                  `
-                )
+                .map((student) => {
+                  const item = document.createElement("li");
+                  item.className = "participant-item";
+                  const emailSpan = document.createElement("span");
+                  emailSpan.className = "participant-email";
+                  emailSpan.textContent = student;
+                  const removeButton = document.createElement("button");
+                  removeButton.type = "button";
+                  removeButton.className = "remove-participant-btn";
+                  removeButton.dataset.activity = name;
+                  removeButton.dataset.email = student;
+                  removeButton.setAttribute("aria-label", `Remove ${student} from ${name}`);
+                  removeButton.title = "Remove participant";
+                  removeButton.textContent = "x";
+                  item.append(emailSpan, removeButton);
+                  return item.outerHTML;
+                })
                 .join("")
             : "<li class=\"empty-participants\">No students signed up yet.</li>";
 
